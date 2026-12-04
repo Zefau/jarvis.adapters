@@ -4,8 +4,6 @@ import _rfdc from 'rfdc/default';
 import Connection from 'src/controllers/Connection';
 import { validateStates, getRoom } from '../adapters';
 
-import { allSettled } from 'src/helpers/utils';
-
 export default 'roborock';
 export const namespace = 'roborock';
 

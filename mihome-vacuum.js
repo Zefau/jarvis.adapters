@@ -4,8 +4,6 @@ import _rfdc from 'rfdc/default';
 import Connection from 'src/controllers/Connection';
 import { validateStates, getRoom } from '../adapters';
 
-import { allSettled } from 'src/helpers/utils';
-
 export default 'mihome-vacuum';
 export const namespace = 'mihome-vacuum';
 export const deviceObjectType = 'state';
@@ -211,7 +209,7 @@ export function root(objects, options) {
 		}
 		
 		//
-		allSettled(promises).then(result => {
+		Promise.allSettled(promises).then(result => {
 			const devices = [];
 			result.forEach(res => res.status === 'fulfilled' && devices.push(res.value));
 			resolve(devices);
